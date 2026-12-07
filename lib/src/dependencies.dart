@@ -14,6 +14,8 @@ import 'package:vendas_app/src/features/client/client_viewmodel.dart';
 import 'package:vendas_app/src/features/order/order_viewmodel.dart';
 import 'package:vendas_app/src/features/product/product_viewmodel.dart';
 
+import 'features/themeSettings/theme.dart';
+
 List<SingleChildWidget> get appProviders {
   // Inicialização de DataSources
   final clientDatasource = ClientMemoryLocalDatasource();
@@ -42,6 +44,9 @@ List<SingleChildWidget> get appProviders {
     ),
     ChangeNotifierProvider(
       create: (_) => CartViewModel(orderRepository),
+    ),
+    ChangeNotifierProvider(
+      create: (_) => ThemeProvider(),
     ),
   ];
 }

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../themeSettings/theme.dart';
 
 class CustomDrawer extends StatelessWidget {
   const CustomDrawer({super.key});
@@ -45,6 +48,11 @@ class CustomDrawer extends StatelessWidget {
             onTap: () {
               Navigator.pushNamed(context, '/orders');
             },
+          ),
+          SwitchListTile(
+            title: Text('Modo escuro'),
+            value: context.watch<ThemeProvider>().themeMode == ThemeMode.dark,
+            onChanged: (_) => context.read<ThemeProvider>().toggleTheme(),
           ),
         ],
       ),
