@@ -19,3 +19,17 @@ class CategoryModel {
     );
   }
 }
+
+CategoryModel categoryFromMap(Map<String, Object?> map) {
+  return CategoryModel(
+    id: map['id'] as String,
+    name: map['name'] as String,
+  );
+}
+
+Map<String, Object?> categoryToMap(CategoryModel category) {
+  return {
+    'id': category.id,
+    'name': category.name,
+  };
+}

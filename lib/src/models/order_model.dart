@@ -5,13 +5,15 @@ import 'product_model.dart';
 class OrderItem {
   final ProductModel product;
   final int quantity;
+  final double unitPrice;
 
   OrderItem({
     required this.product,
     required this.quantity,
-  });
+    double? unitPrice,
+  }) : unitPrice = unitPrice ?? product.price;
 
-  double get total => product.price * quantity;
+  double get total => unitPrice * quantity;
 }
 
 class OrderModel {
